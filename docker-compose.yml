@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  # 🔴 Redis: Used as both the rate-limiter store and Celery message broker
+  redis:
+    image: redis:7-alpine
+    container_name: notification_redis
+    ports:
+      - "6379:6379"
+    restart: always
+
+  # 🐘 PostgreSQL: Used to log notifications and maintain state
+  postgres:
+    image: postgres:16-alpine
+    container_name: notification_postgres
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: notification_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  postgres_data:
